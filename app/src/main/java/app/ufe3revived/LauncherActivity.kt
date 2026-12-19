@@ -121,7 +121,8 @@ class LauncherActivity : Activity() {
 
     // ---------- halaman utama ----------
     private fun renderMain() {
-        val discOk = DiscImport.isoFile(this).exists() && settings.get("disc_serial", "") == IsoCheck.SERIAL
+        val discOk = DiscImport.isoFile(this).exists() &&
+                IsoCheck.isSupportedSerial(settings.get("disc_serial", ""))
 
         message?.let { m ->
             val c = Ui.card(this)
@@ -150,7 +151,7 @@ class LauncherActivity : Activity() {
         c.addView(Ui.text(this, "Satu langkah ke arena", 20f, Warna.teks, true))
         val lead = Ui.text(
             this,
-            "Pilih file .iso Ultraman Fighting Evolution 3 (NTSC-J, ${IsoCheck.SERIAL}) milikmu dari pengelola file. " +
+            "Pilih file .iso Ultraman Fighting Evolution 3 (NTSC-J, ${IsoCheck.SUPPORTED_SERIALS}) milikmu dari pengelola file. " +
                     "Disc diperiksa, disalin sekali ke dalam aplikasi, lalu dibuka lewat emulator PS2 ARMSX2. Tidak ada data yang dikirim ke mana pun.",
             14f, Warna.redup
         )

@@ -66,7 +66,7 @@ object DiscImport {
             "READ" -> "Berkas tidak bisa dibaca secara acak. Pindahkan dulu ke penyimpanan HP (bukan cloud), lalu pilih lagi."
             "NOT_ISO" -> "Ini bukan file ISO PS2 (sektor 2048 byte). Format .bin/.cue atau terkompres (.chd, .cso, .zip) belum didukung."
             "NO_CNF", "NO_BOOT" -> "Disc tidak punya SYSTEM.CNF yang valid, jadi bukan disc PS2."
-            "WRONG" -> "Disc ini (${r.detail}) bukan Ultraman Fighting Evolution 3 (${IsoCheck.SERIAL})."
+            "WRONG" -> "Disc ini (${r.detail}) bukan Ultraman Fighting Evolution 3 (${IsoCheck.SUPPORTED_SERIALS})."
             else -> "Disc tidak dikenali."
         }
     }

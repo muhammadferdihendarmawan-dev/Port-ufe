@@ -11,10 +11,15 @@ import java.io.FileDescriptor
  */
 object IsoCheck {
     const val SERIAL = "SLPS-25421"
+    const val SERIAL_25441 = "SLPS-25441"
+    const val SUPPORTED_SERIALS = "$SERIAL / $SERIAL_25441"
     private const val SECTOR = 2048
 
     /** serial != null berarti disc valid; selain itu code = READ | NOT_ISO | NO_CNF | NO_BOOT | WRONG. */
     class Res(val serial: String?, val code: String = "", val detail: String = "")
+
+    fun isSupportedSerial(serial: String?): Boolean =
+        serial == SERIAL || serial == SERIAL_25441
 
     fun check(pfd: ParcelFileDescriptor): Res = check(pfd.fileDescriptor)
 
@@ -106,7 +111,7 @@ object IsoCheck {
 
         val serial = normalize(v)
         if (serial.isEmpty()) return Res(null, "NO_BOOT")
-        if (serial != SERIAL) return Res(null, "WRONG", serial)
+        if (!isSupportedSerial(serial)) return Res(null, "WRONG", serial)
         return Res(serial)
     }
 }

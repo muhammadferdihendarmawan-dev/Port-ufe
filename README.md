@@ -1,6 +1,6 @@
 # UFE3 Revived
 
-Peluncur Android untuk memainkan **Ultraman Fighting Evolution 3** (PS2, NTSC-J, `SLPS-25421`) dari ISO milikmu sendiri. Alurnya: pilih ISO dari file manager, disc diperiksa dan disalin sekali ke dalam aplikasi, lalu tombol MULAI membuka game di emulator PS2 **ARMSX2** (open source, GPL-3.0). Emulasinya dikerjakan ARMSX2; aplikasi ini mengurus disc dan peluncurannya.
+Peluncur Android untuk memainkan **Ultraman Fighting Evolution 3** (PS2, NTSC-J, `SLPS-25421` atau `SLPS-25441`) dari ISO milikmu sendiri. Alurnya: pilih ISO dari file manager, disc diperiksa dan disalin sekali ke dalam aplikasi, lalu tombol MULAI membuka game di emulator PS2 **ARMSX2** (open source, GPL-3.0). Emulasinya dikerjakan ARMSX2; aplikasi ini mengurus disc dan peluncurannya.
 
 ## Syarat
 1. Android 10+ (arm64).
@@ -10,7 +10,7 @@ Peluncur Android untuk memainkan **Ultraman Fighting Evolution 3** (PS2, NTSC-J,
 
 ## Cara pakai
 1. Buka UFE3 Revived, pilih file `.iso` (hanya sektor 2048 byte; bukan .bin/.cue/.chd/.cso/.zip).
-2. Tunggu pemeriksaan dan penyalinan. Disc selain `SLPS-25421` ditolak.
+2. Tunggu pemeriksaan dan penyalinan. Disc selain `SLPS-25421` dan `SLPS-25441` ditolak.
 3. Tekan **MULAI**. Kontrol sentuh, gamepad, dan grafis diatur di ARMSX2.
 
 ## Cara kerja peluncuran
