@@ -1,0 +1,32 @@
+name: Build FGLove APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Extract FGLove source
+        run: |
+          mkdir -p build-source
+          unzip -oq FGLove.zip -d build-source
+      - name: Build release APK
+        run: |
+          cd "$(dirname "$(find build-source -name settings.gradle -print -quit)")"
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+      - name: Package APK
+        run: |
+          mkdir -p out
+          apk=$(find build-source -path '*/app/build/outputs/apk/release/app-release.apk' -print -quit)
+          test -n "$apk"
+          cp "$apk" out/TheFGLove.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TheFGLove-APK
+          path: out/TheFGLove.apk
